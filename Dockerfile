@@ -5,7 +5,7 @@ EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 WORKDIR /src
-COPY ["HasChat.csproj", "."]
+    COPY ["HasChat/HasChat.csproj", "."]
 RUN dotnet restore "HasChat.csproj"
 COPY . .
 RUN dotnet build "HasChat.csproj" -c Release -o /app/build
